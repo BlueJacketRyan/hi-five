@@ -43,7 +43,7 @@ _Teammate feedback (Dec 14, 2026): built named groups with a password, a comment
 - Visible only to students in the same class or group. No strangers.
 - The teacher approves recordings before others can see them.
 - Reactions are preset kind ones only (for example 👍 "Great idea!", 🙌 "Same here!"). No free-text comments.
-- A one-tap report button with preset reasons, no typing needed.
+- A one-tap report button with preset reasons, no typing needed. In the Teacher view each report has "Keep it" or "Delete comment" (deleting removes the comment and its replies for everyone, with an Undo).
 - No download button. Camera is always optional.
 - Never label anyone as anxious. The app is a support tool, not therapy. Link to the school counselor.
 

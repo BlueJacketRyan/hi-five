@@ -86,7 +86,7 @@ function showToast(message, undo) {
   }
   toast.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(hideToast, undo ? 6000 : 4000);
+  toastTimer = setTimeout(hideToast, undo ? 10000 : 4000); // Undo messages stay longer, so keyboard users can reach them
   // While the mouse or keyboard focus is on the message, keep it open.
   toast.onmouseenter = toast.onfocusin = () => clearTimeout(toastTimer);
   toast.onmouseleave = toast.onfocusout = () => { toastTimer = setTimeout(hideToast, 3000); };
@@ -956,6 +956,12 @@ function openSheet(ctx) {
     $("#sheet-title").textContent = "New comment";
   } else {
     const post = findPost(ctx.postId);
+    // The comment may have been deleted by the teacher. Then there is nothing to reply to.
+    if (!post) {
+      showToast("That comment isn't here anymore.");
+      refreshScreen();
+      return;
+    }
     $("#sheet-title").textContent = post.author === "me" ? "Reply to your comment" : "Reply to " + authorName(post.author);
   }
   // Always show which group this is for, so nobody posts in the wrong place.
@@ -1096,6 +1102,14 @@ function sendBarHTML() {
 // Saves what you sent (a new comment or a reply) and closes the sheet.
 function send(details) {
   const group = findGroup(sheetGroupId);
+  // For a reply: the comment we are replying to (it may have been deleted meanwhile).
+  const parent = isNewComment() ? null : findPost(sheetCtx.postId);
+  if (!group || (!isNewComment() && !parent)) {
+    sheet.close();
+    showToast("That comment isn't here anymore, so your reply wasn't sent.");
+    refreshScreen();
+    return;
+  }
   const isRecording = Boolean(details.media);
   const ownWords = details.ownWords || "";
   // Recordings and anything with the student's own words wait for the teacher.
@@ -1112,7 +1126,7 @@ function send(details) {
     replies: [],
   };
   if (isNewComment()) group.posts.unshift(item); // newest comment at the top
-  else findPost(sheetCtx.postId).replies.push(item);
+  else parent.replies.push(item);
 
   // Remember the choice for the "Last time" tag, but never for video.
   const option = REPLY_OPTIONS.find((o) => o.key === details.type);
@@ -1190,6 +1204,13 @@ function openReport(postId) {
   $("#report-reasons").querySelectorAll(".reason-btn").forEach((b) => {
     b.onclick = () => {
       const group = findGroup(post.groupId);
+      // If the comment was deleted while the sheet was open, there is nothing to report.
+      if (!group || !findPost(reportPostId)) {
+        reportSheet.close();
+        showToast("That comment isn't here anymore.");
+        refreshScreen();
+        return;
+      }
       group.reports.push({ id: nextId++, groupId: group.id, postId: reportPostId, reason: b.textContent, handled: false });
       reportSheet.close();
       showToast("Thanks for speaking up. Your teacher will take a look.");
@@ -1245,7 +1266,8 @@ function renderTeacher() {
           <p><strong>Reason:</strong> ${esc(r.reason)}</p>
           ${itemHTML(post)}
           <div class="member-actions">
-            <button type="button" class="btn btn-secondary" data-handled="${r.id}">${ICONS.check} Mark as handled</button>
+            <button type="button" class="btn btn-secondary" data-handled="${r.id}">${ICONS.check} Keep it</button>
+            <button type="button" class="btn btn-secondary" data-delete-post="${r.postId}">${ICONS.trash} Delete comment</button>
           </div>
         </article>`;
       }).join("")
@@ -1256,9 +1278,34 @@ function renderTeacher() {
   document.querySelectorAll("#report-list [data-handled]").forEach((b) => (b.onclick = () => {
     const report = allReports().find((r) => r.id === Number(b.dataset.handled));
     if (report) report.handled = true;
-    showToast("Marked as handled.");
+    showToast("Okay, the comment stays. Report closed.");
     refreshScreen();
   }));
+  document.querySelectorAll("#report-list [data-delete-post]").forEach((b) => (b.onclick = () => deleteReportedPost(Number(b.dataset.deletePost))));
+}
+
+// The teacher deletes a reported comment (and its replies) so the group can't see it.
+// Every open report about that comment is closed too. "Undo" puts it all back.
+function deleteReportedPost(postId) {
+  const post = findPost(postId);
+  const group = post && findGroup(post.groupId);
+  if (!group) return;
+
+  // Remember where the comment was, so Undo can put it back in the same spot.
+  const position = group.posts.indexOf(post);
+  // The open reports about this comment, so Undo can open them again.
+  const closedReports = group.reports.filter((r) => r.postId === postId && !r.handled);
+
+  group.posts.splice(position, 1); // its replies go with it, because they live inside the post
+  closedReports.forEach((r) => (r.handled = true));
+  refreshScreen();
+
+  showToast("Comment deleted. The group can't see it anymore.", () => {
+    group.posts.splice(position, 0, post);
+    closedReports.forEach((r) => (r.handled = false));
+    refreshScreen();
+    showToast("Comment is back.");
+  });
 }
 
 function decide(id, newStatus) {

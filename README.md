@@ -55,7 +55,7 @@ It's plain HTML, CSS, and JavaScript, with no frameworks, so every line can be r
 - **Teacher approval.** Recordings and anything with a student's own words wait for the teacher before the group sees them.
 - **No free typing.** Students build messages from kind words and tiles. "Own words" is limited to 40 characters and always checked by the teacher.
 - **Groups need a password.** Only people who know a group's name and password can join it.
-- **One-tap report** with preset reasons. Nobody else finds out who reported.
+- **One-tap report** with preset reasons. Nobody else finds out who reported. The teacher can keep the comment or delete it (with Undo).
 - **No download button** on recordings. The camera is always optional, and the app never defaults to video.
 - **No labels.** The app never calls anyone anxious, and it's not therapy. Home has one quiet line pointing to the school counselor.
 
