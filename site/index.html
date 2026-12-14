@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hi Five</title>
+
+  <!-- Pick light or dark mode BEFORE the page draws, so it never flashes the wrong colors.
+       1. Use the choice saved by the Light/Dark button, if there is one.
+       2. Otherwise follow the device setting. -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) { /* storage blocked: ignore */ }
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+
+  <!-- Friendly rounded font for headings and buttons. If you're offline, style.css falls back to the device's font. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css?v=24">
+</head>
+<body>
+  <!-- ICONS: every <span data-icon="..."> below gets its picture from the ICONS list at the top of app.js. -->
+
+  <!-- WIDE-SCREEN DECORATION (computers only, 900px and wider).
+       Just pictures for the empty sides of the screen: speech bubbles, stars, a pencil, notebook dots.
+       aria-hidden = screen readers skip it. style.css hides it on phones and keeps it BEHIND everything. -->
+  <div class="backdrop-art" aria-hidden="true">
+    <!-- Left side -->
+    <svg class="deco deco-left" viewBox="0 0 200 600" preserveAspectRatio="xMidYMid meet" focusable="false">
+      <!-- teal bubble with "..." (someone is about to say something) -->
+      <g class="tint-teal">
+        <path class="deco-shape" d="M40 70h110a22 22 0 0 1 22 22v40a22 22 0 0 1-22 22H82l-26 20 6-20H40a22 22 0 0 1-22-22V92a22 22 0 0 1 22-22z"/>
+        <circle class="deco-ink" cx="70" cy="112" r="7"/>
+        <circle class="deco-ink" cx="95" cy="112" r="7"/>
+        <circle class="deco-ink" cx="120" cy="112" r="7"/>
+      </g>
+      <!-- amber sparkle -->
+      <path class="deco-shape tint-amber" transform="translate(150 250)" d="M0-18C3-5 5-3 18 0 5 3 3 5 0 18-3 5-5 3-18 0-5-3-3-5 0-18z"/>
+      <!-- pencil (school!) -->
+      <!-- (outer group places it; inner group bobs, so the two moves don't cancel out) -->
+      <g transform="translate(70 370) rotate(-28)">
+        <g class="deco-float deco-slow">
+          <rect class="deco-shape tint-amber" x="-10" y="-50" width="20" height="74" rx="3"/>
+          <rect class="deco-shape tint-pink" x="-10" y="-62" width="20" height="14" rx="4"/>
+          <path class="deco-shape tint-amber" d="M-10 24h20l-10 20z"/>
+        </g>
+      </g>
+      <!-- small green bubble with a heart-ish smile line -->
+      <g class="deco-float tint-green">
+        <path class="deco-shape" d="M60 470h80a18 18 0 0 1 18 18v20a18 18 0 0 1-18 18h-14l4 16-22-16H60a18 18 0 0 1-18-18v-20a18 18 0 0 1 18-18z"/>
+        <path class="deco-line" d="M80 500q20 14 40 0"/>
+      </g>
+      <!-- confetti dots -->
+      <circle class="deco-dot tint-blue" cx="160" cy="40" r="6"/>
+      <circle class="deco-dot tint-pink" cx="30" cy="250" r="5"/>
+      <circle class="deco-dot tint-teal" cx="170" cy="420" r="7"/>
+      <circle class="deco-dot tint-amber" cx="36" cy="570" r="5"/>
+    </svg>
+
+    <!-- Right side -->
+    <svg class="deco deco-right" viewBox="0 0 200 600" preserveAspectRatio="xMidYMid meet" focusable="false">
+      <!-- blue sparkle -->
+      <path class="deco-shape tint-blue" transform="translate(50 50)" d="M0-14C2-4 4-2 14 0 4 2 2 4 0 14-2 4-4 2-14 0-4-2-2-4 0-14z"/>
+      <!-- pink bubble with a heart -->
+      <g class="deco-float deco-slow tint-pink">
+        <path class="deco-shape" d="M50 110h100a22 22 0 0 1 22 22v36a22 22 0 0 1-22 22h-12l6 20-28-20H50a22 22 0 0 1-22-22v-36a22 22 0 0 1 22-22z"/>
+        <path class="deco-ink" d="M100 172c-14-9-22-16-22-25a10 10 0 0 1 22-4 10 10 0 0 1 22 4c0 9-8 16-22 25z"/>
+      </g>
+      <!-- blue bubble with sound waves (a voice message) -->
+      <g class="deco-float tint-blue">
+        <path class="deco-shape" d="M40 300h110a20 20 0 0 1 20 20v34a20 20 0 0 1-20 20h-80l-24 18 6-18h-12a20 20 0 0 1-20-20v-34a20 20 0 0 1 20-20z"/>
+        <g class="deco-line">
+          <line x1="62" y1="330" x2="62" y2="344"/>
+          <line x1="80" y1="322" x2="80" y2="352"/>
+          <line x1="98" y1="328" x2="98" y2="346"/>
+          <line x1="116" y1="318" x2="116" y2="356"/>
+          <line x1="134" y1="326" x2="134" y2="348"/>
+          <line x1="150" y1="333" x2="150" y2="341"/>
+        </g>
+      </g>
+      <!-- green star -->
+      <path class="deco-shape tint-green" transform="translate(140 480)" d="M0-22 6-7 22-7 9 3 14 19 0 9-14 19-9 3-22-7-6-7z"/>
+      <!-- teal sparkle -->
+      <path class="deco-shape tint-teal" transform="translate(50 540)" d="M0-14C2-4 4-2 14 0 4 2 2 4 0 14-2 4-4 2-14 0-4-2-2-4 0-14z"/>
+      <!-- confetti dots -->
+      <circle class="deco-dot tint-amber" cx="170" cy="70" r="6"/>
+      <circle class="deco-dot tint-teal" cx="30" cy="250" r="5"/>
+      <circle class="deco-dot tint-pink" cx="175" cy="270" r="4"/>
+      <circle class="deco-dot tint-blue" cx="40" cy="440" r="6"/>
+    </svg>
+  </div>
+
+  <!-- Top bar: Home button (not on Home), app name, and the light/dark switch -->
+  <header class="top-bar">
+    <a href="#home" id="back-btn" class="back-btn" hidden><span data-icon="back"></span>Home</a>
+    <span class="app-name"><span class="logo" data-icon="hand"></span><span data-app-name>Hi Five</span></span>
+    <!-- The words and icon on this button are filled in by app.js -->
+    <button type="button" class="theme-btn" id="theme-toggle">Dark mode</button>
+  </header>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <section id="screen-home" class="screen">
+      <div class="hero">
+        <!-- Home picture: two friendly speech bubbles. Drawn in code (no image file), colors come from style.css. -->
+        <svg class="hero-art" viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+          <circle class="art-blob" cx="160" cy="78" r="70"/>
+          <!-- little dots for fun -->
+          <circle class="art-dot-a" cx="44" cy="40" r="6"/>
+          <circle class="art-dot-b" cx="284" cy="38" r="5"/>
+          <circle class="art-dot-c" cx="270" cy="128" r="7"/>
+          <circle class="art-dot-a" cx="58" cy="122" r="4"/>
+          <!-- left bubble with sound waves (a voice message) -->
+          <path class="art-bubble-1" d="M70 28h96a22 22 0 0 1 22 22v28a22 22 0 0 1-22 22H104l-22 16 4-16h-16a22 22 0 0 1-22-22V50a22 22 0 0 1 22-22z"/>
+          <g class="art-wave">
+            <line x1="84" y1="58" x2="84" y2="70"/>
+            <line x1="100" y1="48" x2="100" y2="80"/>
+            <line x1="116" y1="54" x2="116" y2="74"/>
+            <line x1="132" y1="44" x2="132" y2="84"/>
+            <line x1="148" y1="52" x2="148" y2="76"/>
+            <line x1="164" y1="60" x2="164" y2="68"/>
+          </g>
+          <!-- right bubble saying "Hi!" -->
+          <path class="art-bubble-2" d="M178 62h70a20 20 0 0 1 20 20v18a20 20 0 0 1-20 20h-8l4 14-20-14h-46a20 20 0 0 1-20-20V82a20 20 0 0 1 20-20z"/>
+          <text class="art-hi" x="213" y="101" text-anchor="middle">Hi!</text>
+        </svg>
+        <h1 tabindex="-1">Hi! Welcome to your group.</h1>
+        <p class="subtitle" id="class-line"></p>
+      </div>
+
+      <!-- The 4 steps. Each one has its own soft color (tint-...) -->
+      <ol class="steps">
+        <li>
+          <a class="step-card tint-teal" href="#practice">
+            <span class="step-icon" aria-hidden="true"><span data-icon="mic"></span><span class="step-num">1</span></span>
+            <span class="step-text">
+              <span class="step-title">Practice privately</span>
+              <span class="step-desc">Try recording yourself. Only you will ever see it.</span>
+            </span>
+            <span class="chevron" data-icon="next"></span>
+          </a>
+        </li>
+        <li>
+          <a class="step-card tint-pink" href="#group">
+            <span class="step-icon" aria-hidden="true"><span data-icon="users"></span><span class="step-num">2</span></span>
+            <span class="step-text">
+              <span class="step-title">Join or make a group</span>
+              <span class="step-desc">Use your group's name and password.</span>
+            </span>
+            <span class="chevron" data-icon="next"></span>
+          </a>
+        </li>
+        <li>
+          <button type="button" class="step-card tint-amber" id="home-intro-btn">
+            <span class="step-icon" aria-hidden="true"><span data-icon="hand"></span><span class="step-num">3</span></span>
+            <span class="step-text">
+              <span class="step-title">Say hi</span>
+              <span class="step-desc">Post a comment with a card, your voice, or video.</span>
+            </span>
+            <span class="chevron" data-icon="next"></span>
+          </button>
+        </li>
+        <li>
+          <a class="step-card tint-green" href="#group-meet">
+            <span class="step-icon" aria-hidden="true"><span data-icon="chat"></span><span class="step-num">4</span></span>
+            <span class="step-text">
+              <span class="step-title">Meet in person</span>
+              <span class="step-desc">Get an easy icebreaker for when you meet up.</span>
+            </span>
+            <span class="chevron" data-icon="next"></span>
+          </a>
+        </li>
+      </ol>
+
+      <!-- One quiet line pointing to the school counselor (from our guardrails in CLAUDE.md) -->
+      <p class="counselor-line"><span data-icon="heart"></span><span id="counselor-info"></span></p>
+
+      <p class="center"><a href="#teacher" class="btn-link"><span data-icon="clipboard"></span>Teacher view (demo)</a></p>
+    </section>
+
+    <!-- ============ PRACTICE ============ -->
+    <section id="screen-practice" class="screen" hidden>
+      <h1 tabindex="-1">Practice space</h1>
+      <p class="notice"><span data-icon="lock"></span><span><strong>Private.</strong> This recording stays on this device. Nothing is uploaded, and it disappears when you leave this page.</span></p>
+
+      <fieldset class="toggle">
+        <legend>How do you want to practice?</legend>
+        <label><input type="radio" name="practice-format" value="voice" checked><span data-icon="mic"></span>Voice only</label>
+        <label><input type="radio" name="practice-format" value="video"><span data-icon="video"></span>Video</label>
+      </fieldset>
+
+      <div class="card">
+        <p class="small-label">Try saying:</p>
+        <p class="prompt" id="practice-prompt" aria-live="polite"></p>
+        <button type="button" class="btn-link" id="practice-new-prompt"><span data-icon="refresh"></span>Give me another idea</button>
+      </div>
+
+      <div id="practice-recorder"></div>
+      <p class="center"><button type="button" class="btn btn-secondary" id="practice-delete" hidden><span data-icon="trash"></span>Delete recording</button></p>
+    </section>
+
+    <!-- ============ MY GROUP ============ -->
+    <section id="screen-group" class="screen" hidden>
+      <h1 tabindex="-1" id="group-title">My group</h1>
+      <p class="subtitle">Get to know each other. Cards, voice and video are all welcome.</p>
+
+      <!-- One tab per group you joined. app.js fills in the buttons. -->
+      <div class="group-tab-row" id="group-tabs" role="tablist" aria-label="Your groups"></div>
+
+      <button type="button" class="btn btn-secondary btn-block" id="setup-open" aria-expanded="false" aria-controls="group-setup">
+        <span data-icon="plus"></span>Make or join a group
+      </button>
+
+      <!-- Make a new group, or join one with its name and password -->
+      <div class="card group-setup" id="group-setup" hidden>
+        <form id="create-form" novalidate>
+          <h2>Make a new group</h2>
+          <label class="field" for="create-name">
+            <span>Group name</span>
+            <input type="text" id="create-name" maxlength="30" autocomplete="off" aria-describedby="create-error">
+          </label>
+          <label class="field" for="create-code">
+            <span>Group password (4 to 12 letters or numbers)</span>
+            <input type="text" id="create-code" maxlength="12" autocomplete="off" aria-describedby="create-error">
+          </label>
+          <p class="error field-error" id="create-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block">Make group</button>
+        </form>
+        <form id="join-form" novalidate>
+          <h2>Join a group</h2>
+          <label class="field" for="join-name">
+            <span>Group name</span>
+            <input type="text" id="join-name" maxlength="30" autocomplete="off" aria-describedby="join-error">
+          </label>
+          <label class="field" for="join-code">
+            <span>Group password</span>
+            <input type="text" id="join-code" maxlength="12" autocomplete="off" aria-describedby="join-error">
+          </label>
+          <p class="error field-error" id="join-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block">Join group</button>
+        </form>
+        <button type="button" class="btn-link" id="setup-close">Close</button>
+      </div>
+
+      <!-- Shown when you haven't joined any group yet -->
+      <div class="empty group-empty" id="group-empty" hidden>
+        <span class="icon-circle tint-pink" data-icon="users"></span>
+        <p>You're not in a group yet. Make one, or join your group with its name and password.</p>
+        <button type="button" class="btn btn-primary" id="empty-setup">Make or join a group</button>
+      </div>
+
+      <!-- The comments for the group picked above -->
+      <div id="group-body">
+        <p class="muted group-code" id="group-code"></p>
+        <button type="button" class="btn btn-primary btn-block" id="comment-new"><span data-icon="plus"></span>Start a new comment</button>
+
+        <div id="member-list"></div>
+
+        <div class="card meet" id="group-meet">
+          <h2><span class="icon-circle tint-green" data-icon="chat"></span>Next step: meet in person</h2>
+          <p>Next time you see your group, at lunch or in class, try starting with this:</p>
+          <p class="prompt" id="icebreaker-text" aria-live="polite"></p>
+          <button type="button" class="btn btn-secondary" id="icebreaker-next"><span data-icon="refresh"></span>Another one</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TEACHER ============ -->
+    <section id="screen-teacher" class="screen" hidden>
+      <h1 tabindex="-1">Teacher view</h1>
+      <p class="subtitle">Demo only. In a real class, this page would need a teacher login.</p>
+
+      <h2>Waiting for approval</h2>
+      <div id="pending-list"></div>
+
+      <h2>Reports</h2>
+      <div id="report-list"></div>
+    </section>
+  </main>
+
+  <!-- Bottom tab bar (easy to reach with your thumb on a phone) -->
+  <nav class="tab-bar" aria-label="Main">
+    <a class="tab" href="#home" data-screen="home"><span class="icon" data-icon="home"></span>Home</a>
+    <a class="tab" href="#practice" data-screen="practice"><span class="icon" data-icon="mic"></span>Practice</a>
+    <a class="tab" href="#group" data-screen="group"><span class="icon" data-icon="users"></span>My group</a>
+  </nav>
+
+  <!-- Reply menu: pops up when you tap Reply or Introduce yourself -->
+  <dialog id="reply-sheet" class="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-header">
+      <h2 id="sheet-title">Reply</h2>
+      <button type="button" class="close-btn" id="sheet-close" aria-label="Close"><span data-icon="close"></span></button>
+    </div>
+    <p class="sheet-for" id="sheet-for"></p>
+    <div class="sheet-body" id="sheet-body"></div>
+  </dialog>
+
+  <!-- Report menu -->
+  <dialog id="report-sheet" class="sheet" aria-labelledby="report-title">
+    <div class="sheet-header">
+      <h2 id="report-title">Report</h2>
+      <button type="button" class="close-btn" id="report-close" aria-label="Close"><span data-icon="close"></span></button>
+    </div>
+    <div class="sheet-body">
+      <p>What's wrong? Your teacher will see this, but nobody else will know you reported it.</p>
+      <div id="report-reasons"></div>
+    </div>
+  </dialog>
+
+  <!-- Small pop-up message at the bottom -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js?v=24"></script>
+  <script src="app.js?v=24"></script>
+</body>
+</html>

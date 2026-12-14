@@ -1,0 +1,14 @@
+# Teammates' recordings stay off GitHub (their voices and faces).
+site/videos/
+*.mov
+*.m4a
+*.mp4
+
+# The Google Sites file has the recordings packed inside it.
+google-sites/hi-five-embed.html
+
+# Local-only copies and settings
+publish/
+*.zip
+.claude/
+.DS_Store

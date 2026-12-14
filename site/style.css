@@ -1,0 +1,1163 @@
+/* =========================================================
+   style.css: how Hi Five LOOKS.
+   All colors are variables (--name) so light and dark mode
+   only need to swap the variables, not every rule.
+   ========================================================= */
+
+/* ---------- Light mode colors (the default) ---------- */
+:root {
+  color-scheme: light;          /* tells the browser to draw form controls light */
+  --bg: #f5f6fb;                /* page background */
+  --card: #ffffff;              /* cards, sheets, bars */
+  --surface-2: #eef0f5;         /* small gray buttons */
+  --text: #1f2430;
+  --muted: #535c6d;             /* softer text, still easy to read */
+  --border: #dde1ea;
+  --primary: #3b5bdb;           /* main blue */
+  --primary-strong: #2f4ac0;    /* blue when you hover */
+  --primary-soft: #e8edff;      /* light blue backgrounds */
+  --on-primary: #ffffff;        /* text on a blue button */
+  --success-soft: #e6f6ea;
+  --success-text: #1e5b2a;
+  --warn-soft: #fff4e0;
+  --warn-text: #7a4300;
+  --danger: #c92a2a;
+  --focus: #c2410c;             /* keyboard focus outline (orange) */
+  --toast-bg: #1f2430;
+  --toast-text: #ffffff;
+  --backdrop: rgba(20, 24, 40, 0.5);
+  --shadow: 0 1px 2px rgba(20, 30, 60, 0.06), 0 6px 18px rgba(20, 30, 60, 0.07);
+  --hero-a: #eaefff;            /* Home picture background, top-left */
+  --hero-b: #fff1e3;            /* Home picture background, bottom-right */
+  --art-warm: #d9480f;          /* the orange "Hi!" bubble */
+  --rec-dot: #ff8787;
+
+  /* Accent colors: each has a strong color and a soft background */
+  --blue: #3b5bdb;   --blue-soft: #e8edff;
+  --amber: #9a5b00;  --amber-soft: #fff1d1;
+  --teal: #0b7285;   --teal-soft: #dcf4f7;
+  --green: #2b8a3e;  --green-soft: #e3f6e7;
+  --pink: #c2255c;   --pink-soft: #ffe3ec;
+
+  --radius: 16px;
+  /* Rounded, friendly font for headings and buttons. If it can't load, use the device font. */
+  --font-round: "Nunito", ui-rounded, "Arial Rounded MT Bold", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- Dark mode colors ----------
+   index.html sets data-theme="dark" on <html> when the device is in dark mode
+   or when the student presses the "Dark mode" button. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12151f;
+  --card: #1c2130;
+  --surface-2: #2a3142;
+  --text: #eef1f7;
+  --muted: #aab3c5;
+  --border: #343c50;
+  --primary: #8ea6ff;
+  --primary-strong: #a9bcff;
+  --primary-soft: #26305a;
+  --on-primary: #10142b;
+  --success-soft: #173322;
+  --success-text: #9be3ad;
+  --warn-soft: #3a2c12;
+  --warn-text: #ffd28a;
+  --danger: #ff8787;
+  --focus: #ffb454;
+  --toast-bg: #eef1f7;
+  --toast-text: #12151f;
+  --backdrop: rgba(0, 0, 0, 0.65);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.25);
+  --hero-a: #1e2645;
+  --hero-b: #2c2230;
+  --art-warm: #ff9f5a;
+  --rec-dot: #c92a2a;
+
+  --blue: #8ea6ff;   --blue-soft: #26305a;
+  --amber: #ffc560;  --amber-soft: #3a2e12;
+  --teal: #5fd3e0;   --teal-soft: #123338;
+  --green: #7bd88f;  --green-soft: #17331f;
+  --pink: #ff8fb3;   --pink-soft: #3d1a2a;
+}
+
+/* "Tint" classes pick one accent color for a card or icon circle. */
+.tint-blue  { --tint: var(--blue);  --tint-soft: var(--blue-soft); }
+.tint-amber { --tint: var(--amber); --tint-soft: var(--amber-soft); }
+.tint-teal  { --tint: var(--teal);  --tint-soft: var(--teal-soft); }
+.tint-green { --tint: var(--green); --tint-soft: var(--green-soft); }
+.tint-pink  { --tint: var(--pink);  --tint-soft: var(--pink-soft); }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; } /* make sure "hidden" always hides */
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 90px; /* room for the tab bar */
+}
+
+h1, h2, h3, button, .btn, .tab, .app-name, .back-btn, .step-title, .option-name, legend, .small-label {
+  font-family: var(--font-round);
+}
+::placeholder { color: var(--muted); opacity: 1; }
+
+/* Every icon: same size as the text next to it, and it never squishes. */
+.ico { width: 1.25em; height: 1.25em; flex: none; vertical-align: -0.25em; }
+[data-icon] { display: inline-flex; } /* the empty spans the icons get put into */
+
+/* A soft colored circle with an icon in the middle */
+.icon-circle {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tint-soft, var(--primary-soft));
+  color: var(--tint, var(--primary));
+}
+.icon-circle .ico { width: 24px; height: 24px; }
+
+/* ---------- Top bar ---------- */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  min-height: 60px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.app-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+.logo { color: var(--primary); }
+.logo .ico { width: 26px; height: 26px; }
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 8px 4px;
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 6px 14px;
+  margin-left: auto;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.theme-btn:hover { border-color: var(--primary); }
+@media (max-width: 400px) {
+  .top-bar { gap: 8px; padding: 8px 12px; }
+  .theme-btn { padding: 6px 10px; }
+}
+
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+
+h1 { font-size: 1.7rem; line-height: 1.2; font-weight: 800; margin: 8px 0 4px; }
+h1:focus { outline: none; }
+h2 { font-size: 1.25rem; font-weight: 800; margin: 24px 0 8px; }
+.subtitle, .muted { color: var(--muted); }
+.subtitle { margin: 0 0 16px; }
+.center { text-align: center; }
+.small-label { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 4px; }
+
+/* ---------- Home picture (hero) ---------- */
+.hero {
+  text-align: center;
+  background: linear-gradient(150deg, var(--hero-a), var(--hero-b));
+  border-radius: 24px;
+  padding: 16px 16px 4px;
+  margin-bottom: 16px;
+}
+.hero-art { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto 4px; }
+/* Colors for the parts of the picture (they change in dark mode too) */
+.art-blob { fill: var(--card); opacity: 0.7; }
+.art-bubble-1 { fill: var(--primary); }
+.art-wave line { stroke: var(--on-primary); stroke-width: 7; stroke-linecap: round; }
+.art-bubble-2 { fill: var(--art-warm); }
+.art-hi { fill: var(--card); font-family: var(--font-round); font-weight: 800; font-size: 28px; }
+.art-dot-a { fill: var(--amber); }
+.art-dot-b { fill: var(--teal); }
+.art-dot-c { fill: var(--pink); }
+
+/* ---------- Cards and notices ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.card.soft { background: var(--primary-soft); border-color: transparent; box-shadow: none; }
+.card p { margin: 0 0 8px; }
+.card p:last-child { margin-bottom: 0; }
+.card.with-icon { display: flex; gap: 14px; align-items: flex-start; }
+
+.notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--success-soft);
+  color: var(--success-text);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.notice .ico { margin-top: 2px; }
+.prompt { font-size: 1.15rem; font-weight: 600; }
+.hint { color: var(--muted); font-size: 0.95rem; }
+.error { color: var(--danger); font-weight: 600; }
+
+/* Friendly "nothing here yet" box */
+.empty {
+  text-align: center;
+  color: var(--muted);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 24px 16px;
+  margin-bottom: 12px;
+}
+.empty .icon-circle { display: grid; margin: 0 auto 10px; }
+
+/* ---------- Buttons ---------- */
+button { font: inherit; font-family: var(--font-round); cursor: pointer; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: 0 3px 0 var(--primary-strong); }
+.btn-primary:hover:not(:disabled) { background: var(--primary-strong); }
+.btn-secondary { background: var(--card); color: var(--primary); border-color: var(--primary); }
+.btn-secondary:hover:not(:disabled) { background: var(--primary-soft); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.btn-block { width: 100%; }
+.btn-big { min-height: 56px; font-size: 1.1rem; padding: 12px 28px; }
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--primary);
+  text-decoration: underline;
+  min-height: 48px;
+  padding: 8px 4px;
+  font-weight: 700;
+}
+.btn-link.subtle { color: var(--muted); font-weight: 600; }
+
+/* Keyboard focus: a thick orange ring everyone can see */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- Home steps ---------- */
+.steps { list-style: none; padding: 0; margin: 0 0 16px; }
+.step-card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-left: 6px solid var(--tint, var(--primary));
+  border-radius: var(--radius);
+  padding: 14px 12px 14px 14px;
+  margin-bottom: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-body);
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.step-card:hover { border-color: var(--tint, var(--primary)); transform: translateY(-2px); }
+/* Big colored circle with the step's icon, plus a small number bubble */
+.step-icon {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--tint-soft, var(--primary-soft));
+  color: var(--tint, var(--primary));
+}
+.step-icon .ico { width: 26px; height: 26px; }
+.step-num {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--card);
+  background: var(--tint, var(--primary));
+  color: var(--card);
+  font-family: var(--font-round);
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.step-text { flex: 1; min-width: 0; }
+.step-title { display: block; font-weight: 800; font-size: 1.1rem; }
+.step-desc { display: block; color: var(--muted); }
+.chevron { color: var(--muted); }
+.status-text { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--primary); }
+.status-text .ico { width: 1em; height: 1em; }
+
+/* ---------- Practice toggle ---------- */
+.toggle { border: none; padding: 0; margin: 16px 0; }
+.toggle legend { font-weight: 800; margin-bottom: 8px; }
+.toggle label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 16px;
+  margin: 0 8px 8px 0;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  cursor: pointer;
+  font-family: var(--font-round);
+  font-weight: 700;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.toggle label:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+.toggle input { width: 20px; height: 20px; accent-color: var(--primary); }
+
+/* ---------- Recorder ---------- */
+.recorder { text-align: center; padding: 8px 0; }
+.recorder video, .recorder audio { margin-bottom: 12px; }
+video, audio { display: block; width: 100%; border-radius: 12px; }
+video { max-height: 320px; background: #000; }
+.live-preview { transform: scaleX(-1); } /* mirror, like a selfie camera */
+.rec-status { font-weight: 700; font-size: 1.1rem; }
+.rec-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--danger);
+  margin-right: 6px;
+  animation: pulse 1.2s infinite;
+}
+.rec-icon { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--rec-dot); }
+@keyframes pulse { 50% { opacity: 0.3; } }
+
+/* ---------- Group page ---------- */
+/* Each member card gets a colored stripe on top in that person's color (--member) */
+.card.member { box-shadow: inset 0 5px 0 var(--member, var(--primary)), var(--shadow); padding-top: 20px; }
+.member-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.member-head h2 { margin: 0; font-size: 1.15rem; }
+.member-head p { margin: 0; font-size: 0.9rem; }
+.avatar {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #fff;
+  font-family: var(--font-round);
+  font-size: 1.2rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--member, var(--primary));
+}
+.avatar .ico { width: 26px; height: 26px; }
+.member-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.member-actions .btn { flex: 1 1 auto; }
+.say-card {
+  background: var(--primary-soft);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.say-card.small { font-size: 1rem; }
+.media-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.reply { margin-bottom: 10px; }
+.reaction-chip {
+  display: inline-block;
+  background: var(--primary-soft);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 600;
+}
+.badge { border-radius: 10px; padding: 8px 12px; font-size: 0.95rem; margin: 0 0 8px; }
+.badge-pending { background: var(--warn-soft); color: var(--warn-text); }
+.badge-declined { background: var(--surface-2); color: var(--muted); }
+.meet { border: 2px solid var(--green); scroll-margin-top: 72px; }
+.meet h2 { margin-top: 0; display: flex; align-items: center; gap: 10px; }
+
+/* ---------- Pop-up sheets (reply + report) ---------- */
+dialog.sheet {
+  border: none;
+  padding: 0;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  margin: auto auto 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--card);
+  color: var(--text);
+  overflow: auto;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
+}
+@media (min-width: 700px) {
+  dialog.sheet { margin: auto; border-radius: 20px; }
+}
+dialog::backdrop { background: var(--backdrop); }
+.sheet-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+.sheet-header h2 { margin: 0; }
+.close-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+}
+.sheet-body { padding: 16px; }
+.sheet > .sheet-for { padding: 0 16px; }
+.panel-title { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; margin: 4px 0 12px; }
+
+.step-label { font-weight: 700; margin: 16px 0 8px; }
+
+/* The 5 ways to reply: each one has its own color circle */
+.option {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  color: var(--text);
+  font-family: var(--font-body);
+  transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+}
+.option:hover { border-color: var(--tint, var(--primary)); background: var(--tint-soft, var(--primary-soft)); transform: translateY(-1px); }
+.option .icon-circle { width: 48px; height: 48px; }
+.option-name { display: block; font-weight: 800; font-size: 1.05rem; }
+.option-desc { display: block; color: var(--muted); font-size: 0.95rem; }
+.option:hover .option-desc { color: var(--text); }
+.tag {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.reaction-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.reaction-btn, .reason-btn {
+  min-height: 64px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  font-weight: 700;
+  color: var(--text);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.reaction-btn { font-size: 1.05rem; }
+.reaction-btn:hover, .reason-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+.reason-btn { display: block; width: 100%; min-height: 52px; margin-bottom: 10px; text-align: left; padding: 10px 16px; }
+
+.field { display: block; margin-bottom: 12px; }
+.field span { display: block; font-weight: 600; margin-bottom: 4px; }
+select {
+  font: inherit;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+}
+
+/* ---------- Bottom tab bar ---------- */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.06);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab {
+  flex: 1;
+  max-width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  min-height: 64px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.tab .icon { padding: 2px 18px; border-radius: 999px; transition: background-color 0.15s; }
+.tab .icon .ico { width: 24px; height: 24px; }
+/* The tab for the page you're on gets a soft blue pill behind its icon */
+.tab[aria-current="page"] { color: var(--primary); }
+.tab[aria-current="page"] .icon { background: var(--primary-soft); }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 88px;
+  transform: translateX(-50%) translateY(20px);
+  width: calc(100% - 32px);
+  max-width: 480px;
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  border-radius: 14px;
+  padding: 14px 16px;
+  text-align: center;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 20;
+  box-shadow: var(--shadow);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- Less motion ----------
+   If the device asks for reduced motion, turn off all movement and fades. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .step-card:hover, .option:hover { transform: none; }
+}
+
+/* ---------- Added after usability testing ---------- */
+/* Calm box when recording can't start (not scary red text) */
+.rec-problem {
+  background: var(--warn-soft);
+  color: var(--warn-text);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.rec-problem p { margin: 0 0 6px; }
+.rec-problem p:last-child { margin-bottom: 0; }
+
+/* "You reported this" note under a post */
+.reported-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.reported-note svg { width: 16px; height: 16px; flex: none; }
+
+/* Undo button inside the toast */
+.toast-undo {
+  pointer-events: auto;
+  margin-left: 10px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: 2px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+}
+.toast.show { pointer-events: auto; }
+
+/* ---------- Group forms ---------- */
+
+/* Make/join forms: text boxes look like the dropdowns */
+.group-setup input {
+  font: inherit;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid var(--muted);
+  border-radius: 10px;
+  scroll-margin-top: 110px; /* keep the label visible under the sticky header */
+  background: var(--card);
+  color: var(--text);
+  transition: border-color 0.15s;
+}
+.group-setup input:hover { border-color: var(--primary); }
+
+/* "Give your group a name." : a calm note, not a red alarm */
+.field-error {
+  margin: -4px 0 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--warn-soft);
+  color: var(--warn-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* "Group: ..." line at the top of pending and report cards */
+.group-label {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+/* My group: one tab per group you joined. The row wraps onto more lines. */
+.group-tab-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;          /* wrap onto more lines so no group is ever hidden */
+  padding: 6px 6px 10px;   /* room for the focus ring so it isn't cut off */
+  margin: 0 -6px 12px;
+}
+.group-tab {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 52px;
+  max-width: 100%;
+  padding: 8px 18px;
+  overflow-wrap: anywhere;  /* long titles wrap instead of stretching the row */
+  border: 2px solid var(--muted); /* darker border so it clearly looks like a button */
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 700;
+  text-align: left;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.group-tab:hover { border-color: var(--primary); }
+
+/* Selected tab: filled solid blue with a check mark, so it stands out
+   by shape and fill, not just by color */
+.group-tab[aria-selected="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 3px 0 var(--primary-strong);
+}
+.group-tab[aria-selected="true"] .group-tab-title::before { content: "\2713  "; }
+
+/* Empty group: warm and inviting, with the big friendly button */
+.group-empty {
+  background: var(--card);
+  border-color: var(--amber);
+  color: var(--text);
+  padding: 28px 20px;
+}
+.group-empty .icon-circle { width: 64px; height: 64px; }
+.group-empty .icon-circle .ico { width: 34px; height: 34px; }
+.group-empty p { max-width: 32em; margin: 0 auto 12px; font-size: 1.05rem; }
+.group-empty .btn { margin-top: 4px; }
+
+/* "Your groupmates haven't posted yet" note */
+.group-waiting {
+  text-align: center;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 0 0 12px;
+}
+
+/* "In: Group 2" line under the comment sheet title */
+.sheet-for { margin: 0 0 8px; font-weight: 700; color: var(--muted); }
+#class-line a { color: inherit; font-weight: 700; }
+
+/* ---------- Wide-screen decoration (computers only) ----------
+   On a phone the app fills the screen, so nothing here shows.
+   On a wide screen (900px+) the empty sides get soft color blobs,
+   notebook-paper dots and a few doodles (speech bubbles, stars, a pencil).
+   It is only a picture: hidden from screen readers, can't be clicked,
+   and sits BEHIND the app (z-index 0, the app column is z-index 1). */
+.backdrop-art { display: none; }
+
+@media (min-width: 900px) {
+  .backdrop-art {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;   /* clicks go straight through it */
+    /* soft color blobs + a grid of tiny "notebook" dots */
+    background:
+      radial-gradient(circle at 8% 18%, var(--teal-soft) 0, transparent 28%),
+      radial-gradient(circle at 92% 30%, var(--pink-soft) 0, transparent 26%),
+      radial-gradient(circle at 12% 85%, var(--amber-soft) 0, transparent 28%),
+      radial-gradient(circle at 90% 88%, var(--blue-soft) 0, transparent 30%),
+      radial-gradient(circle, var(--border) 1.5px, transparent 1.6px) 0 0 / 26px 26px,
+      var(--bg);
+  }
+
+  /* The doodles live in the side gaps only, so they never touch the app column
+     (column = 640px wide; each side gap = half of what's left, minus a little space).
+     Top/bottom leave room for the top bar and the tab bar. */
+  .deco {
+    position: absolute;
+    top: 84px;
+    height: calc(100% - 180px);
+    width: min(calc(50% - 352px), 260px);  /* side gap minus 32px of breathing room, never huge */
+    display: none;             /* doodles only show once the side gaps are wide enough */
+  }
+  /* Dark mode: dim the doodles so they don't outshine the app */
+  :root[data-theme="dark"] .deco { opacity: 0.55; }
+  /* Dark mode: make the app card a little lighter than the page so its edge shows */
+  :root[data-theme="dark"] main { background: color-mix(in srgb, var(--bg) 65%, var(--card)); }
+  .deco-left  { left: 16px; }
+  .deco-right { right: 16px; }
+
+  /* Doodle colors come from the tint classes, so dark mode just works. */
+  .deco-shape { fill: var(--tint-soft); stroke: var(--tint); stroke-width: 2; stroke-linejoin: round; }
+  .deco-ink   { fill: var(--tint); }
+  .deco-line  { fill: none; stroke: var(--tint); stroke-width: 5; stroke-linecap: round; }
+  .deco-dot   { fill: var(--tint); opacity: 0.45; }
+  .deco-text  { fill: var(--tint); font-family: var(--font-round); font-weight: 800; font-size: 40px; }
+
+  /* Very slow, tiny bobbing (6px up and down). Turned off by "reduce motion" below. */
+  .deco-float { animation: deco-bob 9s ease-in-out infinite alternate; }
+  .deco-slow  { animation-duration: 13s; }
+
+  /* The app column sits on a raised "card" so it pops off the background */
+  main {
+    position: relative;
+    z-index: 1;
+    margin: 24px auto;
+    padding: 20px 24px 24px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: 0 2px 6px rgba(20, 30, 60, 0.06), 0 18px 48px rgba(20, 30, 60, 0.12);
+  }
+  :root[data-theme="dark"] main {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), 0 18px 48px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* The doodles need room: only show them on screens 1100px and wider */
+@media (min-width: 1100px) {
+  .deco { display: block; }
+}
+
+@keyframes deco-bob {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-6px); }
+}
+
+/* Reduce motion: the doodles stay perfectly still. */
+@media (prefers-reduced-motion: reduce) {
+  .deco-float { animation: none !important; }
+}
+
+/* ---------- Card maker: two ways + word tiles + own words ----------
+   Used in "Build a card" and "Read your card aloud" inside the reply sheet.
+   Word tiles look like fridge magnets: soft color per word group,
+   a small shadow underneath, and they "press down" when tapped. */
+
+/* Two-way switch ("Fill in the blanks" / "Word tiles").
+   The pressed one gets a filled color, bold border AND a check mark,
+   so it doesn't rely on color alone. */
+.seg-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 16px;
+  background: var(--surface-2);
+  border-radius: 14px;
+}
+.seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 2px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.seg-btn:hover { color: var(--text); background: color-mix(in srgb, var(--card) 50%, transparent); }
+.seg-btn[aria-pressed="true"] {
+  background: var(--card);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 800;
+  box-shadow: var(--shadow);
+}
+.seg-btn[aria-pressed="true"]::before { content: "\2713"; font-weight: 900; } /* check mark */
+
+/* The message being built: looks like a paper sentence strip */
+#tile-sentence-label { margin-top: 0; }
+.tile-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 2px dashed var(--primary);
+  border-radius: 14px;
+  /* faint ruled line, like a sentence strip from class */
+  background-image: linear-gradient(to top, var(--primary-soft) 0 3px, transparent 3px);
+}
+.tile-sentence:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tile-empty { color: var(--muted); font-style: italic; padding: 4px 2px; }
+
+/* Tools under the message: Undo + Clear */
+.tile-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 10px 0 12px; }
+.tile-tools .btn { min-height: 44px; padding: 8px 16px; }
+
+/* "That's a full message!" note: calm, not an error */
+.tile-full-note {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--success-soft);
+  color: var(--success-text);
+  font-weight: 600;
+}
+
+/* Word bank: one folding group per kind of word */
+.tile-bank {
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+/* Each group gets its own soft color (cycles through the 5 tints) */
+.tile-group { --tint: var(--blue); --tint-soft: var(--blue-soft); border-top: 1px solid var(--border); }
+.tile-group:first-child { border-top: none; }
+.tile-group:nth-child(5n+1) { --tint: var(--amber); --tint-soft: var(--amber-soft); }
+.tile-group:nth-child(5n+2) { --tint: var(--teal);  --tint-soft: var(--teal-soft); }
+.tile-group:nth-child(5n+3) { --tint: var(--blue);  --tint-soft: var(--blue-soft); }
+.tile-group:nth-child(5n+4) { --tint: var(--green); --tint-soft: var(--green-soft); }
+.tile-group:nth-child(5n+5) { --tint: var(--pink);  --tint-soft: var(--pink-soft); }
+
+/* Group title: big tap target with a colored dot and an arrow that turns when open */
+.tile-group summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 14px;
+  cursor: pointer;
+  list-style: none;            /* hide the default triangle; we draw our own arrow */
+  font-family: var(--font-round);
+  font-weight: 800;
+  color: var(--text);
+}
+.tile-group summary::-webkit-details-marker { display: none; }
+.tile-group summary::before {   /* colored dot that matches the group's tiles */
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--tint);
+}
+.tile-group summary::after {    /* arrow: points down when closed, up when open */
+  content: "";
+  flex: none;
+  margin-left: auto;
+  width: 9px;
+  height: 9px;
+  border-right: 3px solid var(--muted);
+  border-bottom: 3px solid var(--muted);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.15s;
+}
+.tile-group[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.tile-group summary:hover { background: var(--tint-soft); }
+.tile-group summary:focus-visible { outline-offset: -3px; }
+.tile-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 14px 14px; }
+
+/* One word tile (a "fridge magnet") */
+.tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 14px;
+  border: 2px solid var(--tint, var(--primary));
+  border-radius: 12px;
+  background: var(--tint-soft, var(--primary-soft));
+  color: var(--text);
+  font-family: var(--font-round);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-align: left;
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 0 var(--tint, var(--primary));   /* the "thickness" of the magnet */
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.tile:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--tint, var(--primary)); }
+.tile:active { transform: translateY(3px); box-shadow: 0 0 0 var(--tint, var(--primary)); } /* pressed down */
+
+/* Tiles already in the message: blue, with a small × so students know a tap removes them */
+.tile.tile-chosen {
+  --tint: var(--primary);
+  --tint-soft: var(--primary-soft);
+  padding-right: 10px;
+}
+.tile.tile-chosen::after {
+  content: "\00d7";             /* × sign */
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--primary);
+  font-weight: 900;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .seg-btn, .tile-group summary::after { transition: none; }
+  .tile:hover, .tile:active { transform: none; }
+}
+
+/* "Add your own words" box */
+.own-words { margin: 4px 0 16px; }
+.own-words .field { margin-bottom: 4px; }
+.own-words .field span { font-weight: 700; }
+.own-words-input {
+  font: inherit;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid var(--muted);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  color-scheme: inherit;        /* light or dark, matching the page */
+}
+.own-words-input:hover { border-color: var(--primary); }
+.own-words-input:focus { border-color: var(--primary); }
+.own-words-input:focus, .own-words-input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.own-words-meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin: 6px 0 0; }
+.own-words-meta .hint { margin: 0; }
+.own-words-count { color: var(--muted); font-size: 0.9rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Card preview under the builder */
+[data-preview] { overflow-wrap: anywhere; border: 2px solid var(--primary); }
+
+/* Teacher view: the student's own words get a soft highlight so the teacher notices them */
+.own-words-check {
+  margin: 8px 0;
+  padding: 10px 14px;
+  border-left: 5px solid var(--amber);
+  border-radius: 10px;
+  background: var(--amber-soft);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.own-words-check strong { color: var(--amber); }
+
+/* ---------- Tile builder fixes (v17) ---------- */
+/* Message strip + Undo/Start over stay at the top of the sheet while scrolling the word bank.
+   73px = height of the sticky sheet header (12px padding x2 + 48px close button + 1px line). */
+.tile-sticky {
+  position: sticky;
+  top: 73px;
+  z-index: 1;
+  background: var(--card);
+  padding: 8px 0 2px;
+  margin-top: -8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+/* A long message scrolls inside the strip, so the strip never covers the whole sheet */
+.tile-sticky .tile-sentence { max-height: 24vh; overflow-y: auto; }
+.tile-sticky .tile-tools { margin: 8px 0; }
+.tile-sticky .tile-full-note { margin-bottom: 8px; }
+.tile-tip { margin: -4px 0 8px; }
+
+/* The "My words" tile in the message: amber, like the teacher's own-words highlight */
+.tile.tile-chosen.tile-mine { --tint: var(--amber); --tint-soft: var(--amber-soft); }
+.tile.tile-chosen.tile-mine::after { color: var(--amber); }
+.own-words-add { margin-top: 10px; }
+
+/* Word bank is full: tiles look dimmed and don't move */
+.tile[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+.tile[aria-disabled="true"]:hover,
+.tile[aria-disabled="true"]:active { transform: none; box-shadow: 0 3px 0 var(--tint, var(--primary)); }
+
+/* Send button sticks to the bottom of the sheet */
+.sheet-send-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: 12px -16px -16px;
+  padding: 12px 16px;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+.sheet-send-bar .send-note { margin: 8px 0 0; }
+
+/* Student status: "Your group can see this" */
+.seen-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  color: var(--success-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.seen-note svg { width: 18px; height: 18px; flex: none; }
+
+/* Only for screen readers (hidden on screen) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Inside an open sheet, the message sits above the sticky Send bar */
+dialog .toast { bottom: 150px; }
+
+/* ================= Groups and comment threads ================= */
+
+/* "Make or join a group" button and the "Start a new comment" button */
+#setup-open { margin-bottom: 16px; }
+#comment-new { margin-bottom: 16px; }
+
+/* The make/join panel: two short forms, one under the other */
+.group-setup form + form {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.group-setup h2 { margin-top: 0; }
+.group-setup .btn-block { margin-top: 4px; }
+#setup-close { margin-top: 12px; }
+
+/* "Group password: HI5" line */
+.group-code { margin: 0 0 12px; }
+
+/* Replies under a comment, pushed in a little with a line on the left (like YouTube) */
+.thread-replies {
+  margin: 4px 0 0 12px;
+  padding-left: 14px;
+  border-left: 3px solid var(--border);
+}
+.reply-name { margin: 0 0 6px; font-size: 0.95rem; font-weight: 700; }
+
+/* Home: one quiet line about the school counselor */
+.counselor-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+.counselor-line .ico { width: 18px; height: 18px; flex: none; }
